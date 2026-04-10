@@ -1,0 +1,35 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-multipart
+aiofiles
+
+numpy
+scipy
+scikit-learn
+
+sentence-transformers
+torch
+
+# Vector store backends (FAISS on non-Windows; fallback to hnswlib everywhere)
+faiss-cpu; platform_system != "Windows"
+hnswlib
+
+neo4j
+networkx
+
+pypdf
+beautifulsoup4
+lxml
+
+rapidfuzz
+
+openai
+tiktoken
+asyncpg
+
+trulens-eval
+deepeval
+
+httpx
+pytest
