@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-search-backend
+  namespace: enterprise-search
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: enterprise-search-backend
+  template:
+    metadata:
+      labels:
+        app: enterprise-search-backend
+    spec:
+      containers:
+        - name: backend
+          image: enterprise-search-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATA_DIR
+              value: /data
+            - name: CORS_ORIGINS
+              value: "http://localhost:5173"
+            - name: NEO4J_URI
+              value: "bolt://neo4j.enterprise-search.svc.cluster.local:7687"
+            - name: NEO4J_USER
+              value: "neo4j"
+            - name: NEO4J_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: neo4j-auth
+                  key: password
+          volumeMounts:
+            - name: backend-data
+              mountPath: /data
+      volumes:
+        - name: backend-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: enterprise-search
+spec:
+  selector:
+    app: enterprise-search-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+
